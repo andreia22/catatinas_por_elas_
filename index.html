@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memorial - Feminicídio: Catarina Kasten</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        .memorial-container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #FFD6BA, #FF9A6E);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: #cfcfdf;
+            margin-top: 0.5rem;
+        }
+
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: #0f0f1c;
+            border-radius: 2rem;
+            overflow: hidden;
+            width: 360px;
+            max-width: 100%;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.25s ease;
+            border: 1px solid rgba(255, 140, 100, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 100, 70, 0.5);
+        }
+
+        .card-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2a1a25;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .crime-badge {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: #b91c1cee;
+            backdrop-filter: blur(4px);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            text-transform: uppercase;
+            border: 1px solid #ff8888;
+            z-index: 2;
+        }
+
+        .card-content {
+            padding: 1.5rem 1.4rem 1.8rem;
+        }
+
+        .victim-name {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #ffd9c5;
+            margin-bottom: 0.5rem;
+        }
+
+        .victim-details {
+            font-size: 0.85rem;
+            color: #b0aeca;
+            margin-bottom: 1rem;
+            border-left: 3px solid #ff6a4b;
+            padding-left: 0.75rem;
+        }
+
+        .description {
+            color: #ddd9f0;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            margin-bottom: 1.2rem;
+        }
+
+        .crime-stats {
+            background: #19162b;
+            padding: 0.6rem 0.8rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            font-size: 0.8rem;
+            color: #ffb692;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .crime-stats span {
+            background: #2a253e;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+        }
+
+        .btn-remove {
+            background: none;
+            border: 1px solid #ff5e5e80;
+            color: #ff9b8a;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-remove:hover {
+            background: #ff4d4d30;
+            border-color: #ff7a5c;
+            color: white;
+        }
+
+        .add-story-card {
+            background: #0b0b18cc;
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 1.6rem 2rem;
+            border: 1px solid rgba(255, 120, 80, 0.4);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .add-story-card h3 {
+            color: #ffcfb0;
+            margin-bottom: 1.2rem;
+            font-size: 1.4rem;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #c9b6e4;
+            margin-bottom: 0.3rem;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            background: #1e1a2f;
+            border: 1px solid #433c60;
+            border-radius: 1rem;
+            padding: 0.7rem 1rem;
+            color: #f0eef7;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #ff8c62;
+        }
+
+        .btn-primary {
+            background: #d93c2b;
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 0.75rem 1.8rem;
+            border-radius: 3rem;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #bf2e1f;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #76738f;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 1rem;
+            }
+
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="memorial-container">
+        <div class="hero">
+            <h1>🕊️ No caminho de casa</h1>
+            <p>Memorial · Feminicídio de Catarina Kasten e outras vítimas</p>
+        </div>
+
+        <div id="cardsContainer" class="cards-grid"></div>
+
+        <div class="add-story-card">
+            <h3>➕ Registrar nova história</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nome da vítima *</label>
+                    <input type="text" id="victimName" placeholder="Ex: Maria da Silva">
+                </div>
+                <div class="form-group">
+                    <label>Idade</label>
+                    <input type="text" id="victimAge" placeholder="Ex: 28 anos">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Local</label>
+                    <input type="text" id="locationContext" placeholder="Ex: Florianópolis">
+                </div>
+                <div class="form-group">
+                    <label>URL da imagem (opcional)</label>
+                    <input type="text" id="imageUrl" placeholder="https://exemplo.com/foto.jpg">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Descrição</label>
+                <textarea id="caseDescription" rows="3" placeholder="Detalhes do caso..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Marcadores</label>
+                <input type="text" id="tagsInput" placeholder="feminicídio, agressor desconhecido">
+            </div>
+            <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
+                <button id="addStoryBtn" class="btn-primary">➕ Adicionar</button>
+            </div>
+        </div>
+        <div class="footer-note">
+            Feminicídio é crime · Lei 13.104/2015
+        </div>
+    </div>
+
+    <script>
+        let stories = [];
+        let nextId = 1;
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function (m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        function createCardElement(story) {
+            const cardDiv = document.createElement('div');
+            cardDiv.className = 'card';
+            cardDiv.setAttribute('data-id', story.id);
+
+            // Define a imagem - usa a URL ou uma imagem placeholder
+            let imageHtml = '';
+            if (story.imageUrl && story.imageUrl.trim() !== '') {
+                imageHtml = `<img src="${escapeHtml(story.imageUrl)}" alt="${escapeHtml(story.name)}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23331f2c%22/%3E%3Ctext x=%2250%22 y=%2255%22 text-anchor=%22middle%22 fill=%22%23ffaa88%22 font-size=%2212%22%3ESem imagem%3C/text%3E%3C/svg%3E'">`;
+            } else {
+                imageHtml = `<img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23331f2c%22/%3E%3Ctext x=%2250%22 y=%2255%22 text-anchor=%22middle%22 fill=%22%23ffaa88%22 font-size=%2212%22%3ESem imagem%3C/text%3E%3C/svg%3E" alt="sem imagem">`;
+            }
+
+            const ageText = story.age ? `, ${story.age}` : '';
+
+            let tagsHtml = '';
+            if (story.tags && story.tags.length > 0) {
+                tagsHtml = `<div class="crime-stats">${story.tags.map(tag => `<span>#${escapeHtml(tag.trim())}</span>`).join('')}</div>`;
+            } else {
+                tagsHtml = `<div class="crime-stats"><span>#feminicídio</span><span>#violência de gênero</span></div>`;
+            }
+
+            const descriptionText = story.description || "Relato de violência de gênero.";
+
+            cardDiv.innerHTML = `
+            <div class="card-image">
+                ${imageHtml}
+                <div class="crime-badge">⚠️ FEMINICÍDIO</div>
+            </div>
+            <div class="card-content">
+                <div class="victim-name">${escapeHtml(story.name)}</div>
+                <div class="victim-details">📍 ${escapeHtml(story.location || 'Local não informado')}${ageText}</div>
+                <div class="description">${escapeHtml(descriptionText)}</div>
+                ${tagsHtml}
+                <button class="btn-remove" data-id="${story.id}">✖ Remover</button>
+            </div>
+        `;
+
+            const removeBtn = cardDiv.querySelector('.btn-remove');
+            removeBtn.addEventListener('click', () => {
+                stories = stories.filter(s => s.id !== story.id);
+                renderCards();
+            });
+
+            return cardDiv;
+        }
+
+        function renderCards() {
+            const container = document.getElementById('cardsContainer');
+            container.innerHTML = '';
+
+            if (stories.length === 0) {
+                container.innerHTML = '<div style="text-align:center;padding:3rem;color:#aaa;">🕊️ Nenhuma história registrada</div>';
+                return;
+            }
+
+            [...stories].reverse().forEach(story => {
+                container.appendChild(createCardElement(story));
+            });
+        }
+
+        function addNewStory() {
+            const name = document.getElementById('victimName').value.trim();
+            if (!name) {
+                alert("Informe o nome da vítima");
+                return;
+            }
+
+            const newStory = {
+                id: nextId++,
+                name: name,
+                age: document.getElementById('victimAge').value.trim(),
+                location: document.getElementById('locationContext').value.trim() || "Local não informado",
+                description: document.getElementById('caseDescription').value.trim() || `Feminicídio contra ${name}.`,
+                imageUrl: document.getElementById('imageUrl').value.trim(),
+                tags: document.getElementById('tagsInput').value.trim().split(',').map(t => t.trim()).filter(t => t)
+            };
+
+            if (newStory.tags.length === 0) newStory.tags = ["feminicídio"];
+
+            stories.push(newStory);
+            renderCards();
+
+            // limpar formulário
+            document.getElementById('victimName').value = '';
+            document.getElementById('victimAge').value = '';
+            document.getElementById('locationContext').value = '';
+            document.getElementById('caseDescription').value = '';
+            document.getElementById('imageUrl').value = '';
+            document.getElementById('tagsInput').value = '';
+        }
+
+        // História inicial da Catarina Kasten com IMAGEM via SRC
+        function initializeCatarinaStory() {
+            stories.push({
+                id: nextId++,
+                name: "Catarina Kasten",
+                age: "31 anos",
+                location: "Florianópolis, SC",
+                description: "Catarina Kasten foi vítima de feminicídio enquanto seguia sua rotina, atacada por um homem que não conhecia. Diferente da maioria dos casos, não vivia relação abusiva. O crime evidencia que a violência de gênero também ocorre em espaços públicos. O autor confessou assassinato, estupro e ocultação de cadáver.",
+                imageUrl: "https://i0.wp.com/marxismo.org.br/wp-content/uploads/2025/11/cat.jpg?w=1000&ssl=1", // ← TROQUE ESTA URL PELA SUA FOTO!
+                tags: ["agressor desconhecido", "violência sexual", "espaço público", "feminicídio"]
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeCatarinaStory();
+            renderCards();
+            document.getElementById('addStoryBtn').addEventListener('click', addNewStory);
+        });
+    </script>
+</body>
+
+</html>
